@@ -1,3 +1,8 @@
+# 1.0.6 - Valheim 1.0.32 Update & Dependency Alignment
+* **Dependency & Engine Alignment**:
+  * Updated internalized dependency `Vapok.Valheim.Common` to 3.1032.1.
+  * Updated `JotunnLib` to 2.30.3 and aligned game assembly references to Valheim 1.0.32.
+
 # 1.0.5 - Glowfin Eitr Mead Recipe Fix & Valheim 1.0.30 Update
 * **Glowfin Eitr Mead Base Recipe Prefab Fix (`Content/Factories/FoodFactory.cs`)**:
   * Corrected default ingredient prefab in `Recipe_GlowfinEitrMeadBase` from `Magecap:2` to canonical `MushroomMagecap:2`, resolving Jotunn `MockResolveFailure: Mock 'Magecap' ItemDrop could not be resolved`.

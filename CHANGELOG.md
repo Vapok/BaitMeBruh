@@ -1,3 +1,6 @@
+# 1.0.6 - Valheim 1.0.32 Update & Dependency Alignment
+* **Compatibility**: Updated Jotunn to 2.30.3 and dependencies for Valheim 1.0.32 stability.
+
 # 1.0.5 - Glowfin Eitr Mead Recipe Fix & Valheim 1.0.30 Update
 * **Glowfin Eitr Mead Recipe**: Fixed the default Magecap ingredient prefab name so the Glowfin Eitr Mead Base recipe resolves cleanly at the Cauldron.
 * **Compatibility**: Updated dependencies for Valheim 1.0.30.
