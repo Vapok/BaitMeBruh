@@ -16,6 +16,11 @@ public class ConfigRegistry : ConfigSyncBase
     public static ConfigEntry<float> CreelProximityDistance;
     public static ConfigEntry<int> CreelBaitPerChum;
     public static ConfigEntry<float> CreelMinutesPerBait;
+    public static ConfigEntry<int> CreelMaxCapacity;
+    public static ConfigEntry<int> CoastalNetMaxCapacity;
+    public static ConfigEntry<float> CoastalNetMinutesPerFish;
+    public static ConfigEntry<int> DeepNetMaxCapacity;
+    public static ConfigEntry<float> DeepNetMinutesPerFish;
 
     public static Waiting Waiter;
 
@@ -62,6 +67,26 @@ public class ConfigRegistry : ConfigSyncBase
         SyncedConfig("Trap Settings", "Bait Creel Minutes Per Bait", 5.0f,
             new ConfigDescription("Real-world minutes required for the Bait Creel to produce one unit of bait.",
                 null, new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 6 }), ref CreelMinutesPerBait);
+
+        SyncedConfig("Trap Settings", "Bait Creel Max Capacity", 3,
+            new ConfigDescription("Maximum number of bait units the Bait Creel can hold before needing to be harvested.",
+                new AcceptableValueRange<int>(1, 100), new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 7 }), ref CreelMaxCapacity);
+
+        SyncedConfig("Trap Settings", "Coastal Net Max Capacity", 2,
+            new ConfigDescription("Maximum number of fish the Coastal Fish Net can hold before needing to be harvested.",
+                new AcceptableValueRange<int>(1, 100), new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 8 }), ref CoastalNetMaxCapacity);
+
+        SyncedConfig("Trap Settings", "Coastal Net Minutes Per Fish", 10.0f,
+            new ConfigDescription("Real-world minutes required for the Coastal Fish Net to catch one fish.",
+                new AcceptableValueRange<float>(0.5f, 120.0f), new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 9 }), ref CoastalNetMinutesPerFish);
+
+        SyncedConfig("Trap Settings", "Deep-Sea Net Max Capacity", 20,
+            new ConfigDescription("Maximum number of fish the Deep-Sea Anchored Net can hold before needing to be harvested.",
+                new AcceptableValueRange<int>(1, 100), new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 10 }), ref DeepNetMaxCapacity);
+
+        SyncedConfig("Trap Settings", "Deep-Sea Net Minutes Per Fish", 12.0f,
+            new ConfigDescription("Real-world minutes required for the Deep-Sea Anchored Net to catch one fish.",
+                new AcceptableValueRange<float>(0.5f, 120.0f), new ConfigurationManagerAttributes { IsAdminOnly = true, Order = 11 }), ref DeepNetMinutesPerFish);
     }
 }
 

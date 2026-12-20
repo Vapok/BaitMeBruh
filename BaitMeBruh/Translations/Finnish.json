@@ -51,7 +51,7 @@
   "tutorial_gc_coastalnet_text": "Kelluva puukehys rannikkovesiin! Passiiviset verkot tarvitsevat syöttiä saaliin houkuttelemiseksi. Aseta verkkoon tälle alueelle ominaista syöttiä pyytääksesi paikallisia kaloja. Varoitus: vieraalla syötillä ladattuna se heikkenee perussyötiksi. Yksi syötti riittää neljään saaliiseen.",
   "tutorial_gc_deepnet_topic": "Syvänmeren ankkuroitu verkko",
   "tutorial_gc_deepnet_label": "Syvänmerenverkko",
-  "tutorial_gc_deepnet_text": "Meripoiju, joka kestää valtameren raskaat aallot! Syvään veteen ankkuroituna tämä raskas verkko pyytää avomerikaloja valtamerisyötillä tai syvänteen lajeja oikealla alueella. Kuten rannikkoverkoissa, väärä syötti muuttuu perussyötiksi. Huolla verkkojasi säännöllisesti, sillä kaksi kalaa täyttää sen säilön.",
+  "tutorial_gc_deepnet_text": "Meripoiju, joka kestää valtameren raskaat aallot! Syvään veteen ankkuroituna tämä raskas verkko pyytää avomerikaloja valtamerisyötillä tai syvänteen lajeja oikealla alueella. Kuten rannikkoverkoissa, väärä syötti muuttuu perussyötiksi. Tarkista verkkosi säännöllisesti ja tyhjennä ne ennen kuin säilö täyttyy.",
   "tutorial_gc_bait_meadows_topic": "Niittysyötti",
   "tutorial_gc_bait_meadows_text": "Tavallisia lieroja ja rantatoukkia. Nämä yksinkertaiset suupalat houkuttelevat ahvenia ja haukia Niittyjen tyynistä puroista. Vaarallisempien maiden kalat eivät niistä piittaa.",
   "tutorial_gc_bait_forest_topic": "Sammalsyötti",

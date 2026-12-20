@@ -25,7 +25,7 @@ public class BaitMeBruh : VapokModBase, IPluginInfo
 {
     private const string _pluginId = "vapok.mods.BaitMeBruh";
     private const string _displayName = "BaitMeBruh!";
-    private const string _version = "1.0.7";
+    private const string _version = "1.0.8";
     public static bool ValheimAwake;
     public static Waiting Waiter;
 
