@@ -98,7 +98,7 @@ BaitMeBruh introduces autonomous harvesting pieces and portable deployable net k
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Bait Creel** | <img src="https://raw.githubusercontent.com/Vapok/ValheimDifferences/main/assets/icons/items/necktail.png" width="20" height="20" alt="Neck Tail" /> Neck Tail (`NeckTail`) | **1 Neck Tail** yields **3 Fishing Bait**<br>*(Holds up to 5 tails / 15 bait capacity)* | **1 Bait per 5.0 min**<br>*(Real-world clock)* | **3 Bait**<br>*(Harvest with <kbd>E</kbd>)* | Produces basic **Fishing Bait** in shallow coastal waters. Replenish fuel with Neck Tails using <kbd>E</kbd> or hotbar. |
 | **Coastal Fish Net** | <img src="https://raw.githubusercontent.com/Vapok/ValheimDifferences/main/assets/icons/items/FishingBait.png" width="20" height="20" alt="Fishing Bait" /> Regional Fishing Bait | **1 Bait** yields **4 Fish**<br>*(Holds up to 5 baits / 20 catches)* | **1 Fish per 10.0 min**<br>*(Real-world clock)* | **2 Fish**<br>*(Harvest with <kbd>E</kbd>)* | Attracts native biome fish matching the loaded bait type (e.g. Mossy Bait in Black Forest catches Trollfish). If loaded bait does not match local biome, it reverts to basic bait (catching Perch and Pike). |
-| **Deep-Sea Anchored Net** | <img src="https://raw.githubusercontent.com/Vapok/ValheimDifferences/main/assets/icons/items/FishingBait.png" width="20" height="20" alt="Fishing Bait" /> Regional Fishing Bait | **1 Bait** yields **4 Fish**<br>*(Holds up to 5 baits / 20 catches)* | **1 Fish per 10.0 min**<br>*(Real-world clock)* | **2 Fish**<br>*(Harvest with <kbd>E</kbd>)* | Attracts deep pelagic and ocean fish (e.g. Heavy Bait catches Tuna & Coral Cod; Misty Bait catches Anglerfish & Pufferfish). Unmatched bait reverts to basic bait. |
+| **Deep-Sea Anchored Net** | <img src="https://raw.githubusercontent.com/Vapok/ValheimDifferences/main/assets/icons/items/FishingBait.png" width="20" height="20" alt="Fishing Bait" /> Regional Fishing Bait | **1 Bait** yields **4 Fish**<br>*(Holds up to 5 baits / 20 catches)* | **1 Fish per 12.0 min**<br>*(Real-world clock)* | **20 Fish**<br>*(Harvest with <kbd>E</kbd>)* | Attracts deep pelagic and ocean fish (e.g. Heavy Bait catches Tuna & Coral Cod; Misty Bait catches Anglerfish & Pufferfish). Unmatched bait reverts to basic bait. |
 
 ---
 
@@ -199,6 +199,11 @@ Configuration settings are stored in `BepInEx/config/vapok.mods.BaitMeBruh.cfg`.
 * **Bait Creel Proximity Distance**: Minimum meters required between Bait Creels before waters become overcrowded (Default: `20.0`).
 * **Bait Produced Per Chum**: Number of bait yields produced per Neck Tail added as chum (Default: `3`).
 * **Bait Creel Minutes Per Bait**: Real-world minutes required to produce one unit of bait (Default: `5.0`).
+* **Bait Creel Max Capacity**: Maximum bait units the Bait Creel can hold before harvesting (Default: `3`).
+* **Coastal Net Max Capacity**: Maximum fish the Coastal Fish Net can hold before harvesting (Default: `2`).
+* **Coastal Net Minutes Per Fish**: Real-world minutes required for the Coastal Fish Net to catch one fish (Default: `10.0`).
+* **Deep-Sea Net Max Capacity**: Maximum fish the Deep-Sea Anchored Net can hold before harvesting (Default: `20`).
+* **Deep-Sea Net Minutes Per Fish**: Real-world minutes required for the Deep-Sea Anchored Net to catch one fish (Default: `12.0`).
 
 ### UI Settings (Client)
 * **HUD Horizontal Offset**: Horizontal pixel offset of the tension gauge relative to screen center (Default: `-300.0`).
@@ -247,14 +252,14 @@ All crafting recipes across the mod—including all 9 biome baits, net kits, pri
 In accordance with mod store's various AI policies, below is the full transparency breakdown for **BaitMeBruh**:
 
 * **Audit Status**: `AI GENERATED`
-* **Weighted LLM Score**: `66.6%`
+* **Weighted LLM Score**: `46.3%`
 
 | Category | Evaluated Surface | LLM Score | Status |
 | :--- | :--- | :--- | :--- |
-| **C# Assembly & Logic** | Decompiled C# source (131 files) | `74.1%` | C# logic exhibits significant programmatic authoring with 74.1% of substantive code lines across 10 files (3,040 lines) utilizing LLM architectural idioms including Roslyn hashed property tables, custom procedural UI builders, and static guards. |
-| **Package Manifest & Structure** | Manifest, structure & icon (v1.0.4) | `50.0%` | Manifest wrapper is authentic, but storefront icon.png contains a 100% AI-generated Viking angling illustration with stylized title graphics lacking desktop editor PNG headers. |
-| **Documentation & Copywriting** | Package documentation (44845 chars) | `75.0%` | Documentation features extensive LLM formatting architecture, systematic emoji headers, comprehensive LaTeX math syntax, parallel comparison tables, and HTML badges. |
-| **Visual & Audio Media** | In-package Unity & media assets | `60.0%` | In-package assets contain AI-illustrated food icons (trollfish_chowder.png) and hybrid AI-rendered 2D item icon sprites inside the UnityFS AssetBundle. |
+| **C# Assembly & Logic** | Decompiled C# source (130 files) | `28.2%` | C# codebase contains 28.2% LLM-influenced code across 8 files, featuring constant float tuning blocks, static registration guards, and Roslyn s-prefix hash fields. |
+| **Package Manifest & Structure** | Manifest, structure & icon (v1.0.8) | `50.0%` | Manifest JSON is authentic human, while icon.png is a full-bleed AI digital diffusion illustration of a Viking fishing from a boat. |
+| **Documentation & Copywriting** | Package documentation (46674 chars) | `60.0%` | README features extensive LLM formatting architecture, including systematic emoji-prefixed headings, structured comparison tables, and polished feature breakdowns. |
+| **Visual & Audio Media** | In-package Unity & media assets | `65.0%` | In-package Unity assets include AI-illustrated 2D item icons alongside high-resolution 2048x2048 textures in the UnityFS AssetBundle. |
 
 ---
 

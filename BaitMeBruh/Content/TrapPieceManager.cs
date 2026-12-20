@@ -355,8 +355,8 @@ public static class TrapPieceManager
         }
 
         trap.m_trapType = TrapType.DeepNet;
-        trap.m_secPerUnit = 600f;
-        trap.m_maxCapacity = 2;
+        trap.m_secPerUnit = 720f;
+        trap.m_maxCapacity = 20;
         trap.m_minDepth = 5.0f;
         trap.m_maxDepth = 50.0f;
 

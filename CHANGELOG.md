@@ -1,3 +1,9 @@
+# 1.0.8 - Deep-Sea Net Capacity & Trap Settings
+* **Deep-Sea Anchored Net**: Increased default holding capacity from 2 to 20 fish and adjusted catch time to 12 minutes per fish (4 hours to fill a full 5-bait load).
+* **Trap Config Options**: Added server-synced config settings to adjust max capacity for Bait Creels, Coastal Fish Nets, and Deep-Sea Anchored Nets, as well as catch times for both fish nets. Existing placed traps pick up config changes automatically.
+* **Hover & Offline Catch Fixes**: Traps holding more than one kind of fish now display generic "Fish" in hover text instead of only the first fish caught. Traps left alone for more than 24 hours now cap offline catch time at 24 hours instead of giving zero fish.
+* **Tutorial Text**: Updated Hugin's Deep-Sea Net tutorial across all 34 languages to remove the old 2-fish limit mention.
+
 # 1.0.7 - Store Packaging & Dependency Alignment
 * **Compatibility**: Updated internal dependencies and store build packaging.
 

@@ -1,3 +1,18 @@
+# 1.0.8 - Deep-Sea Net Capacity & Trap Settings
+* **Trap Configuration (`Configuration/ConfigRegistry.cs`)**:
+  * Added five server-synced (`IsAdminOnly = true`) settings under `Trap Settings` with `AcceptableValueRange` bounds: `CreelMaxCapacity` (default `3`), `CoastalNetMaxCapacity` (default `2`), `CoastalNetMinutesPerFish` (default `10.0`), `DeepNetMaxCapacity` (default `20`), and `DeepNetMinutesPerFish` (default `12.0`).
+* **Deep-Sea Net Defaults (`Content/TrapPieceManager.cs`)**:
+  * Updated `RegisterDeepNet` prefab defaults to `m_maxCapacity = 20` and `m_secPerUnit = 720f` (12 minutes per fish).
+* **Passive Trap Behavior (`Components/PassiveTrap.cs`)**:
+  * Added `GetMaxCapacity()` and replaced all four direct `m_maxCapacity` reads (`GetHoverText`, `GetStatusHoverText`, `UpdateTrap`) so existing placed traps adopt config changes without rebuilding.
+  * Extended `GetSecPerUnit()` to resolve configured intervals for `BaitCreel`, `CoastalNet`, and `DeepNet`.
+  * Updated `GetMaxFuel()` to scale cleanly to at least `GetMaxCapacity()` rounded up to a multiple of `GetUnitsPerFuel()`, and guarded `GetUnitsPerFuel()` with `Mathf.Max(1, ...)`.
+  * Clamped `GetTimeSinceLastUpdate()` elapsed seconds to `MaxOfflineSeconds` (`86400f`) instead of returning `0f` when `delta.TotalDays > 1.0`.
+  * Updated `GetHarvestItemDisplayName()` to scan all entries in `s_trapItems` and fall back to `$item_fish_raw` / `$item_fishingbait` when multiple distinct prefab types are present.
+* **Localization & Documentation (`Translations/*.json`, `README.md`)**:
+  * Updated `tutorial_gc_deepnet_text` across all 34 translation JSON files to remove the hardcoded two-fish capacity phrasing.
+  * Updated `README.md` trap specifications table and server configuration reference.
+
 # 1.0.7 - Store Packaging & Dependency Alignment
 * **Dual-Flavor Store Build Pipeline**:
   * Updated internalized dependency `Vapok.Valheim.Common` to `3.1032.2`.

@@ -23,6 +23,9 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
     public float m_maxDepth = 2.0f;
 
     private const int MaxChumTails = 5;
+    private const int NetUnitsPerFuel = 4;
+    private const int DefaultNetMaxFuel = 20;
+    private const float MaxOfflineSeconds = 86400f;
 
     private ZNetView m_nview;
 
@@ -122,16 +125,30 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
         return "FishingBait";
     }
 
+    public int GetMaxCapacity()
+    {
+        switch (m_trapType)
+        {
+            case TrapType.BaitCreel:
+                return ConfigRegistry.CreelMaxCapacity != null ? Mathf.Max(1, ConfigRegistry.CreelMaxCapacity.Value) : Mathf.Max(1, m_maxCapacity);
+            case TrapType.CoastalNet:
+                return ConfigRegistry.CoastalNetMaxCapacity != null ? Mathf.Max(1, ConfigRegistry.CoastalNetMaxCapacity.Value) : Mathf.Max(1, m_maxCapacity);
+            case TrapType.DeepNet:
+                return ConfigRegistry.DeepNetMaxCapacity != null ? Mathf.Max(1, ConfigRegistry.DeepNetMaxCapacity.Value) : Mathf.Max(1, m_maxCapacity);
+            default:
+                return Mathf.Max(1, m_maxCapacity);
+        }
+    }
+
     public int GetUnitsPerFuel()
     {
         switch (m_trapType)
         {
             case TrapType.BaitCreel:
-                return ConfigRegistry.CreelBaitPerChum != null ? ConfigRegistry.CreelBaitPerChum.Value : 3;
+                return ConfigRegistry.CreelBaitPerChum != null ? Mathf.Max(1, ConfigRegistry.CreelBaitPerChum.Value) : 3;
             case TrapType.CoastalNet:
-                return 4;
             case TrapType.DeepNet:
-                return 4;
+                return NetUnitsPerFuel;
             default:
                 return 1;
         }
@@ -139,25 +156,50 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
 
     public int GetMaxFuel()
     {
+        int unitsPerFuel = GetUnitsPerFuel();
+        int baseFuel;
         switch (m_trapType)
         {
             case TrapType.BaitCreel:
-                return GetUnitsPerFuel() * MaxChumTails;
+                baseFuel = unitsPerFuel * MaxChumTails;
+                break;
             case TrapType.CoastalNet:
-                return 20;
             case TrapType.DeepNet:
-                return 20;
+                baseFuel = DefaultNetMaxFuel;
+                break;
             default:
                 return 10;
         }
+
+        int minRequired = Mathf.Max(baseFuel, GetMaxCapacity());
+        int remainder = minRequired % unitsPerFuel;
+        return remainder == 0 ? minRequired : minRequired + (unitsPerFuel - remainder);
     }
 
     public float GetSecPerUnit()
     {
-        if (m_trapType == TrapType.BaitCreel && ConfigRegistry.CreelMinutesPerBait != null)
+        switch (m_trapType)
         {
-            return Mathf.Max(1.0f, ConfigRegistry.CreelMinutesPerBait.Value * 60f);
+            case TrapType.BaitCreel:
+                if (ConfigRegistry.CreelMinutesPerBait != null)
+                {
+                    return Mathf.Max(1.0f, ConfigRegistry.CreelMinutesPerBait.Value * 60f);
+                }
+                break;
+            case TrapType.CoastalNet:
+                if (ConfigRegistry.CoastalNetMinutesPerFish != null)
+                {
+                    return Mathf.Max(1.0f, ConfigRegistry.CoastalNetMinutesPerFish.Value * 60f);
+                }
+                break;
+            case TrapType.DeepNet:
+                if (ConfigRegistry.DeepNetMinutesPerFish != null)
+                {
+                    return Mathf.Max(1.0f, ConfigRegistry.DeepNetMinutesPerFish.Value * 60f);
+                }
+                break;
         }
+
         return m_secPerUnit;
     }
 
@@ -332,7 +374,7 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
         if (currentCount > 0)
         {
             string harvestName = Localization.instance.Localize(GetHarvestItemDisplayName());
-            text += $" ( {harvestName} x {currentCount} / {m_maxCapacity} )\n[<color=yellow><b>$KEY_Use</b></color>] $piece_beehive_extract";
+            text += $" ( {harvestName} x {currentCount} / {GetMaxCapacity()} )\n[<color=yellow><b>$KEY_Use</b></color>] $piece_beehive_extract";
         }
         else
         {
@@ -825,7 +867,7 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
             return "<color=yellow>$msg_trap_dormant</color>";
         }
 
-        if (GetTrapLevel() >= m_maxCapacity)
+        if (GetTrapLevel() >= GetMaxCapacity())
         {
             return "<color=yellow>$msg_trap_full</color>";
         }
@@ -862,7 +904,7 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
         }
 
         int currentCount = GetTrapLevel();
-        if (currentCount >= m_maxCapacity)
+        if (currentCount >= GetMaxCapacity())
         {
             return;
         }
@@ -888,7 +930,7 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
 
             for (int i = 0; i < unitsProduced; i++)
             {
-                if (GetTrapLevel() >= m_maxCapacity)
+                if (GetTrapLevel() >= GetMaxCapacity())
                 {
                     break;
                 }
@@ -927,18 +969,12 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
 
         m_nview.GetZDO().Set(s_trapLastTime, now.Ticks);
 
-        if (delta.TotalDays > 1.0)
+        if (delta.TotalSeconds <= 0.0)
         {
             return 0f;
         }
 
-        float seconds = (float)delta.TotalSeconds;
-        if (seconds < 0f)
-        {
-            seconds = 0f;
-        }
-
-        return seconds;
+        return (float)Math.Min(delta.TotalSeconds, MaxOfflineSeconds);
     }
 
     private void SpawnHarvest()
@@ -1003,20 +1039,38 @@ public class PassiveTrap : MonoBehaviour, Hoverable, Interactable
         if (!string.IsNullOrEmpty(items))
         {
             string[] parts = items.Split(';');
+            string firstPrefab = string.Empty;
+            bool hasMultipleTypes = false;
+
             for (int i = 0; i < parts.Length; i++)
             {
-                if (!string.IsNullOrEmpty(parts[i]))
+                string part = parts[i];
+                if (string.IsNullOrEmpty(part))
                 {
-                    GameObject prefab = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(parts[i]) : null;
-                    if (prefab != null)
-                    {
-                        ItemDrop itemDrop = prefab.GetComponent<ItemDrop>();
-                        if (itemDrop != null)
-                        {
-                            return itemDrop.m_itemData.m_shared.m_name;
-                        }
-                    }
+                    continue;
+                }
+
+                if (string.IsNullOrEmpty(firstPrefab))
+                {
+                    firstPrefab = part;
+                }
+                else if (part != firstPrefab)
+                {
+                    hasMultipleTypes = true;
                     break;
+                }
+            }
+
+            if (!hasMultipleTypes && !string.IsNullOrEmpty(firstPrefab))
+            {
+                GameObject prefab = ObjectDB.instance != null ? ObjectDB.instance.GetItemPrefab(firstPrefab) : null;
+                if (prefab != null)
+                {
+                    ItemDrop itemDrop = prefab.GetComponent<ItemDrop>();
+                    if (itemDrop != null)
+                    {
+                        return itemDrop.m_itemData.m_shared.m_name;
+                    }
                 }
             }
         }
